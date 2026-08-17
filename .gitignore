@@ -1,0 +1,17 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Database & Export files
+*.db
+registered_teams_export.csv
+
+# OS specific files
+.DS_Store
+Thumbs.db
