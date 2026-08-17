@@ -107,6 +107,8 @@ body.dark-theme {
   font-weight: 700;
   text-decoration: none;
   border-bottom: 1px dashed var(--color-cyan);
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .cyan-link-bold:hover {
@@ -303,6 +305,7 @@ body.dark-theme {
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1.5rem;
+  position: relative;
 }
 
 .site-logo {
@@ -1380,43 +1383,345 @@ body.dark-theme {
   .hero-wrapper, .rules-grid, .location-grid, .contact-grid {
     grid-template-columns: 1fr;
   }
+
+  .hero-card-side {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .section-heading {
+    font-size: 1.75rem;
+  }
+
+  .glass-card {
+    padding: 1.25rem;
+  }
+
+  /* --- Announcement bar --- */
+  .announcement-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .top-announcement-bar {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* --- Header & mobile nav --- */
+  .nav-wrapper {
+    padding: 0.75rem 0;
+  }
+
+  .logo-title {
+    font-size: 0.95rem;
+  }
+
+  .logo-sub {
+    font-size: 0.62rem;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
   .main-nav {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.5rem);
     left: 0;
+    right: 0;
     width: 100%;
-    background: rgba(7, 10, 20, 0.95);
+    background: rgba(7, 10, 20, 0.98);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     flex-direction: column;
-    padding: 1.5rem;
+    padding: 1rem;
+    gap: 0.35rem;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    z-index: 1001;
   }
 
   .main-nav.active {
     display: flex;
   }
 
+  .main-nav .nav-link,
+  .main-nav .nav-cta-highlight {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
   .mobile-nav-toggle {
     display: block;
   }
 
+  /* --- Hero --- */
+  .overview-section {
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .partner-badge {
+    font-size: 0.68rem;
+    line-height: 1.5;
+    text-align: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0.45rem 0.8rem;
+  }
+
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .hero-subtext {
+    font-size: 0.98rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .countdown-grid {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .cd-unit {
+    min-width: 56px;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .cd-val {
+    font-size: 1.35rem;
+  }
+
+  .cd-sep {
+    font-size: 1.2rem;
+  }
+
+  /* --- Timeline (single-column on mobile) --- */
+  .dynamic-motion-timeline {
+    padding-left: 2.75rem;
+  }
+
+  .motion-timeline-beam {
+    left: 18px;
+    transform: none;
+  }
+
+  .motion-timeline-step,
+  .motion-timeline-step:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    padding-bottom: 2.25rem;
+  }
+
+  .step-node,
+  .motion-timeline-step:nth-child(even) .step-node {
+    left: -2.65rem;
+    right: auto;
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  .step-card {
+    width: 100%;
+  }
+
+  [data-reveal="left"],
+  [data-reveal="right"] {
+    transform: translateY(24px);
+  }
+
+  /* --- Registration wizard --- */
+  .wizard-dark-wrapper {
+    padding: 1.1rem;
+    border-radius: 16px;
+  }
+
+  .wizard-step-bar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .step-bar-tab {
+    width: 100%;
+    padding: 0.85rem 1rem;
+  }
+
+  .tab-arrow-divider {
+    display: none;
+  }
+
+  .step-info-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.88rem;
+  }
+
+  .step-instruction-row {
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem;
+  }
+
+  .wizard-action-bar {
+    flex-direction: column;
+  }
+
+  .wizard-action-bar .btn {
+    width: 100%;
+  }
+
+  .screen-header-flex {
+    flex-direction: column;
+  }
+
+  .btn-back-link {
+    align-self: flex-start;
   }
 
   .form-grid-2 {
     grid-template-columns: 1fr;
   }
 
-  .wizard-step-bar {
-    flex-direction: column;
-    gap: 1rem;
+  .form-section-dark {
+    padding: 1.15rem;
   }
 
-  .tab-arrow-divider {
+  .flex-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .add-member-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .add-member-bar .btn {
+    width: 100%;
+  }
+
+  .nec-code-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nec-code-display {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .nec-code-card .btn {
+    width: 100%;
+  }
+
+  /* --- Location & contact --- */
+  .map-card iframe {
+    height: 260px;
+  }
+
+  .map-footer-row {
+    text-align: center;
+  }
+
+  .venue-info-card h3 {
+    font-size: 1.4rem;
+  }
+
+  /* --- Modal --- */
+  .modal-card {
+    width: 94%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .ticket-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ticket-row .text-right {
+    text-align: left;
+  }
+
+  .modal-actions-row {
+    flex-direction: column;
+  }
+
+  .modal-actions-row .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.65rem;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+  }
+
+  .cd-sep {
     display: none;
+  }
+
+  .cd-unit {
+    min-width: 0;
+    width: 100%;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .cd-val {
+    font-size: 1.15rem;
+  }
+
+  .wizard-dark-wrapper {
+    padding: 0.85rem;
+  }
+
+  .step-title-header h3,
+  .screen-header-flex h3 {
+    font-size: 1.1rem;
   }
 }
